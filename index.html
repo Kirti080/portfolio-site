@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Kirti Verma | Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">Kirti Verma</div>
+    <nav>
+      <ul>
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="skills.html">Skills</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="resume.pdf">Resume</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="home-section">
+    <div class="intro">
+      <h1>Hi, I'm <span class="highlight">Kirti Verma</span></h1>
+      <p><span id="typing"></span></p>
+      <div class="home-buttons">
+        <a href="resume.pdf" target="_blank">Resume</a>
+
+        <a href="https://wa.me/919877541447" target="_blank" class="btn">💬 Contact on WhatsApp</a>
+      </div>
+    </div>
+    <div class="profile-img">
+      <img src="images/kirti verma.jpg" alt="Kirti Verma">
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 Kirti Verma. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const words = ["Web Developer", "Robotics Enthusiast", "Python Coder", "Tech Explorer"];
+    let i = 0;
+    let j = 0;
+    let currentWord = "";
+    let isDeleting = false;
+    const typingElement = document.getElementById("typing");
+
+    function type() {
+      currentWord = words[i];
+      if (isDeleting) {
+        typingElement.textContent = currentWord.substring(0, j--);
+        if (j == 0) {
+          isDeleting = false;
+          i = (i + 1) % words.length;
+        }
+      } else {
+        typingElement.textContent = currentWord.substring(0, j++);
+        if (j == currentWord.length) {
+          isDeleting = true;
+          setTimeout(type, 1200);
+          return;
+        }
+      }
+      setTimeout(type, 120);
+    }
+
+    type();
+  </script>
+</body>
+</html>
